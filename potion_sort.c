@@ -4,11 +4,6 @@
  *  Nome: Sabrina Teixeira da Silva
  *  Matricula: 26.1.4060
  * ============================================================================
- * Como compilar:
- *      gcc potion_sort.c -o potion_sort
- *  Como executar:
- *      Linux/Mac:  ./potion_sort
- * ============================================================================
  */
 
 #include <stdio.h>
@@ -65,15 +60,13 @@ typedef struct {
     int **frascos;         // Matriz dinâmica [num_frascos][CAPACIDADE]    
 } Jogo;
 
-/* ============================================================================
- *  FUNÇÕES DE TERMINAL E ENTRADA/SAÍDA
- * ========================================================================== */
+
+// FUNÇÕES DE TERMINAL E ENTRADA/SAÍDA
+
 
 /*
- * configurar_terminal
- * No Windows, ativa o modo UTF-8 (para exibir ● e ○ e acentos) e o
- * processamento de códigos ANSI (para exibir as cores).
- * Em Linux/Mac não é necessário fazer nada.
+ * Função que ativa o modo UTF-8 (para exibir ● e ○ e acentos) e o
+ * processamento de códigos ANSI (para exibir as cores) no Windows.
  */
 void configurar_terminal(void) {
 #ifdef _WIN32
@@ -86,19 +79,14 @@ void configurar_terminal(void) {
 #endif
 }
 
-/*
- * limpar_tela
- * Limpa o terminal usando códigos ANSI: apaga a tela, o histórico de rolagem
- * e leva o cursor para o canto superior esquerdo.
- */
+// Função que limpa o terminal usando códigos ANSI
 void limpar_tela(void) {
     printf("\033[2J\033[3J\033[H");
     fflush(stdout);
 }
 
 /*
- * ler_linha
- * Lê uma linha inteira do teclado de forma segura (com fgets), remove o
+ * Função que lê uma linha inteira do teclado com fgets, remove o
  * '\n' final e descarta o excesso caso o usuário digite mais do que cabe
  * no buffer.
  * Retorno: 1 se leu algo; 0 se chegou ao fim da entrada (EOF).
@@ -129,9 +117,7 @@ int ler_linha(char *buffer, int tamanho) {
 }
 
 /*
- * aparar_espacos
- * Remove espaços/tabs do início e do fim de uma string (modifica a própria
- * string).
+ * Remove espaços/tabs do início e do fim de uma string.
  */
 void aparar_espacos(char *texto) {
     int inicio = 0;
@@ -145,7 +131,7 @@ void aparar_espacos(char *texto) {
         fim--;
     }
 
-    /* Desloca o conteúdo útil para o começo da string */
+    // Desloca o conteúdo útil para o começo da string 
     for (i = 0; i <= fim - inicio; i++) {
         texto[i] = texto[inicio + i];
     }
@@ -153,7 +139,6 @@ void aparar_espacos(char *texto) {
 }
 
 /*
- * pausar
  * Mostra uma mensagem e espera o jogador apertar ENTER. Usada para que o
  * jogador consiga ler mensagens antes de a tela ser limpa.
  */
@@ -164,7 +149,6 @@ void pausar(void) {
 }
 
 /*
- * ler_confirmacao
  * Faz uma pergunta de Sim/Não e repete até o usuário digitar S ou N.
  * Retorno: 1 para Sim, 0 para Não (ou se a entrada acabar).
  */
